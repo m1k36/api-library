@@ -1,12 +1,46 @@
-import { Controller, Get, Route, Tags } from "tsoa";
-import { BookDTO } from "../dto/book.dto";
-import { bookService } from "../services/book.service";
+import {Body, Controller, Get, Patch, Path, Post, Route, Tags} from "tsoa";
+import {BookDTO} from "../dto/book.dto";
+import {bookService} from "../services/book.service";
+import {CustomError} from "../middlewares/errorHandler";
 
 @Route("books")
 @Tags("Books")
 export class BookController extends Controller {
-  @Get("/")
-  public async getAllBooks(): Promise<BookDTO[]> {
-    return bookService.getAllBooks();
-  }
+    @Get("/")
+    public async getAllBooks(): Promise<BookDTO[]> {
+        return bookService.getAllBooks();
+    }
+
+    @Get("{id}")
+    public async getBookById(@Path() id: number): Promise<BookDTO | null> {
+        const book = await bookService.getBookById(id);
+        if (!book) {
+            let error: CustomError = new Error(`Book with id ${id} not found`);
+            error.status = 404;
+            throw error;
+        } else {
+            return book;
+        }
+    }
+
+    @Post("/")
+    public async createBook(@Body() requestBody: BookDTO): Promise<BookDTO> {
+        const {title, publishYear, author, isbn} = requestBody
+        if (!author || author.id === undefined) {
+            let error: CustomError = new Error(`Author id is required to create a book`);
+            error.status = 400;
+            throw error;
+        } else {
+            return bookService.createBook(title, publishYear, author.id, isbn)
+        }
+    }
+
+    @Patch("{id}")
+    public async updateBook(
+        @Path() id: number,
+        @Body() requestBody: BookDTO
+    ): Promise<BookDTO | null> {
+        const {title, publishYear, author, isbn} = requestBody
+        return bookService.updateBook(id, title, publishYear, author?.id, isbn)
+    }
 }
