@@ -1,14 +1,13 @@
 import { Request, Response, NextFunction } from "express";
 
 // Interface pour les erreurs
-interface Error {
-  status?: number;
-  message?: string;
+export type CustomError = Error & {
+    status?: number;
 }
 
 // Middleware pour gérer les erreurs
 const errorHandler = (
-  err: Error,
+  err: CustomError,
   req: Request,
   res: Response,
   next: NextFunction
