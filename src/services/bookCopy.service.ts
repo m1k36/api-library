@@ -35,6 +35,29 @@ export class BookCopyService {
             throw error;
         }
     }
+
+    public async updateBookCopy(id: number, bookId?: number, available?: boolean, state?: number): Promise<BookCopy | null> {
+        const bookCopy = await BookCopy.findByPk(id)
+        if (bookCopy) {
+            if (bookId) {
+                const book = await Book.findByPk(bookId)
+                if (book) bookCopy.bookId = bookId
+                else {
+                    let error: CustomError = new Error(`Book with id ${bookId} not found`);
+                    error.status = 404;
+                    throw error;
+                }
+            }
+            if (available) bookCopy.available = available
+            if (state) bookCopy.state = state
+            await bookCopy.save()
+            return bookCopy
+        } else {
+            let error: CustomError = new Error(`BookCopy with id ${id} not found`);
+            error.status = 404;
+            throw error;
+        }
+    }
 }
 
 export const bookCopyService = new BookCopyService();

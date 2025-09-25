@@ -1,4 +1,4 @@
-import {Body, Controller, Get, Path, Post, Route, Tags} from "tsoa";
+import {Body, Controller, Get, Patch, Path, Post, Route, Tags} from "tsoa";
 import {BookCopyDTO} from "../dto/bookCopy.dto";
 import {bookCopyService} from "../services/bookCopy.service";
 import {CustomError} from "../middlewares/errorHandler";
@@ -33,5 +33,14 @@ export class BookCopyController extends Controller {
         } else {
             return bookCopyService.createBookCopy(book.id, available, state);
         }
+    }
+
+    @Patch("{id}")
+    public async updateBookCopy(
+        @Path() id: number,
+        @Body() requestBody: BookCopyDTO
+    ): Promise<BookCopyDTO | null> {
+        const {book, available, state} = requestBody
+        return bookCopyService.updateBookCopy(id, book?.id, available, state)
     }
 }
