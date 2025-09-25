@@ -10,6 +10,15 @@ export class BookCopyService {
             }]
         })
     }
+
+    public async getBookCopyById(id: number): Promise<BookCopy | null> {
+        return BookCopy.findByPk(id, {
+            include: [{
+                model: Book,
+                as: 'book'
+            }]
+        })
+    }
 }
 
 export const bookCopyService = new BookCopyService();
