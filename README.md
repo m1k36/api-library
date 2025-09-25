@@ -1,19 +1,19 @@
 ## Dépendences
 
-`pnpm install`
+`npm install`
 
 ## Génération du swagger
 
-`pnpm generate`
+`npm generate`
 
 ## Compilation TypeScript
 
-`pnpm build`
+`npm build`
 
 ## Lancement dev
 
 Permet d'être lancé sans compilation et de relancer dynamiquement l'application à chaque update
-`pnpm dev`
+`nnpm dev`
 
 ## Architecture
 
