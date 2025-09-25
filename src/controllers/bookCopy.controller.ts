@@ -1,4 +1,4 @@
-import {Controller, Get, Path, Route, Tags} from "tsoa";
+import {Body, Controller, Get, Path, Post, Route, Tags} from "tsoa";
 import {BookCopyDTO} from "../dto/bookCopy.dto";
 import {bookCopyService} from "../services/bookCopy.service";
 import {CustomError} from "../middlewares/errorHandler";
@@ -20,6 +20,18 @@ export class BookCopyController extends Controller {
             throw error;
         } else {
             return bookCopy;
+        }
+    }
+
+    @Post("/")
+    public async createBookCopy(@Body() requestBody: BookCopyDTO): Promise<BookCopyDTO> {
+        const {book, available, state} = requestBody
+        if (!book || book.id == undefined) {
+            let error: CustomError = new Error(`Book id is required to create a book copy`);
+            error.status = 404;
+            throw error;
+        } else {
+            return bookCopyService.createBookCopy(book.id, available, state);
         }
     }
 }
