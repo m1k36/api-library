@@ -13,6 +13,7 @@ export class AuthorService {
         return Author.findByPk(id);
     }
 
+    // Récupère un auteur par ID avec ses livres
     public async getAuthorBooksById(id: number): Promise<Author | null> {
         return Author.findByPk(id, {
             include: [{
@@ -28,6 +29,22 @@ export class AuthorService {
         lastName: string
     ): Promise<Author> {
         return Author.create({firstName: firstName, lastName: lastName});
+    }
+
+    // Met à jour un auteur
+    public async updateAuthor(
+        id: number,
+        firstName?: string,
+        lastName?: string
+    ): Promise<Author | null> {
+        const author = await Author.findByPk(id);
+        if (author) {
+            if (firstName) author.firstName = firstName;
+            if (lastName) author.lastName = lastName;
+            await author.save();
+            return author;
+        }
+        return null;
     }
 
     // Supprime un auteur par ID
@@ -46,22 +63,6 @@ export class AuthorService {
             error.status = 404;
             throw error;
         }
-    }
-
-    // Met à jour un auteur
-    public async updateAuthor(
-        id: number,
-        firstName?: string,
-        lastName?: string
-    ): Promise<Author | null> {
-        const author = await Author.findByPk(id);
-        if (author) {
-            if (firstName) author.firstName = firstName;
-            if (lastName) author.lastName = lastName;
-            await author.save();
-            return author;
-        }
-        return null;
     }
 }
 

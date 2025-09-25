@@ -534,29 +534,6 @@
 					}
 				]
 			},
-			"delete": {
-				"operationId": "DeleteAuthor",
-				"responses": {
-					"204": {
-						"description": "No content"
-					}
-				},
-				"tags": [
-					"Authors"
-				],
-				"security": [],
-				"parameters": [
-					{
-						"in": "path",
-						"name": "id",
-						"required": true,
-						"schema": {
-							"format": "double",
-							"type": "number"
-						}
-					}
-				]
-			},
 			"patch": {
 				"operationId": "UpdateAuthor",
 				"responses": {
@@ -601,6 +578,29 @@
 						}
 					}
 				}
+			},
+			"delete": {
+				"operationId": "DeleteAuthor",
+				"responses": {
+					"204": {
+						"description": "No content"
+					}
+				},
+				"tags": [
+					"Authors"
+				],
+				"security": [],
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"format": "double",
+							"type": "number"
+						}
+					}
+				]
 			}
 		},
 		"/authors/{id}/books": {

@@ -4,6 +4,7 @@ import {CustomError} from "../middlewares/errorHandler";
 import {BookCopy} from "../models/bookCopy.model";
 
 export class BookService {
+    // Récupère tous les livres
     public async getAllBooks(): Promise<Book[]> {
         return Book.findAll({
             include: [{
@@ -13,6 +14,7 @@ export class BookService {
         });
     }
 
+    // Récupère un livre par ID
     public async getBookById(id: number): Promise<Book | null> {
         return Book.findByPk(id, {
             include: [{
@@ -22,6 +24,7 @@ export class BookService {
         })
     }
 
+    // Récupère un livre par ID avec ses copies
     public async getBookkCopiesById(id: number): Promise<Book | null> {
         return Book.findByPk(id, {
             include: [{
@@ -31,6 +34,7 @@ export class BookService {
         })
     }
 
+    // Crée un nouveau livre
     public async createBook(title: string, publishYear: number, authorId: number, isbn: string): Promise<Book> {
         const author = await Author.findByPk(authorId)
         if (author) {
@@ -47,6 +51,7 @@ export class BookService {
         }
     }
 
+    // Met à jour un livre par ID
     public async updateBook(id: number, title?: string, publishYear?: number, authorId?: number, isbn?: string): Promise<Book | null> {
         const book = await Book.findByPk(id)
         if (book) {
@@ -71,6 +76,7 @@ export class BookService {
         }
     }
 
+    // Supprime un livre par ID
     public async deleteBook(id: number): Promise<void> {
         const book = await Book.findByPk(id)
         if (book) {

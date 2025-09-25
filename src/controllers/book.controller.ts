@@ -7,11 +7,13 @@ import {BookCopyDTO} from "../dto/bookCopy.dto";
 @Route("books")
 @Tags("Books")
 export class BookController extends Controller {
+    // Récupère tous les livres
     @Get("/")
     public async getAllBooks(): Promise<BookDTO[]> {
         return bookService.getAllBooks();
     }
 
+    // Récupère un livre par ID
     @Get("{id}")
     public async getBookById(@Path() id: number): Promise<BookDTO | null> {
         const book = await bookService.getBookById(id);
@@ -24,6 +26,7 @@ export class BookController extends Controller {
         }
     }
 
+    // Récupère un livre par ID avec ses copies
     @Get("{id}/book-copies")
     public async getBookCopiesById(@Path() id: number): Promise<BookDTO> {
         const bookAndCopies = await bookService.getBookkCopiesById(id)
@@ -36,6 +39,7 @@ export class BookController extends Controller {
         }
     }
 
+    // Crée un nouveau livre
     @Post("/")
     public async createBook(@Body() requestBody: BookDTO): Promise<BookDTO> {
         const {title, publishYear, author, isbn} = requestBody
@@ -48,6 +52,7 @@ export class BookController extends Controller {
         }
     }
 
+    // Met à jour un livre par ID
     @Patch("{id}")
     public async updateBook(
         @Path() id: number,
@@ -57,6 +62,7 @@ export class BookController extends Controller {
         return bookService.updateBook(id, title, publishYear, author?.id, isbn)
     }
 
+    // Supprime un livre par ID
     @Delete("{id}")
     public async deleteBook(@Path() id: number): Promise<void> {
         return bookService.deleteBook(id)

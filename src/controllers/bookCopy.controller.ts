@@ -6,11 +6,13 @@ import {CustomError} from "../middlewares/errorHandler";
 @Route("book-copies")
 @Tags("Book-copies")
 export class BookCopyController extends Controller {
+    // Récupère toutes les copies de livres
     @Get("/")
     public async getBookCopies(): Promise<BookCopyDTO[]> {
         return bookCopyService.getAllBookCopies();
     }
 
+    // Récupère une copie de livre par ID
     @Get("{id}")
     public async getBookCopy(@Path() id: number): Promise<BookCopyDTO | null> {
         const bookCopy = await bookCopyService.getBookCopyById(id);
@@ -23,6 +25,7 @@ export class BookCopyController extends Controller {
         }
     }
 
+    // Crée une copie de livre
     @Post("/")
     public async createBookCopy(@Body() requestBody: BookCopyDTO): Promise<BookCopyDTO> {
         const {book, available, state} = requestBody
@@ -35,6 +38,7 @@ export class BookCopyController extends Controller {
         }
     }
 
+    // Met à jour une copie de livre par ID
     @Patch("{id}")
     public async updateBookCopy(
         @Path() id: number,
@@ -44,6 +48,7 @@ export class BookCopyController extends Controller {
         return bookCopyService.updateBookCopy(id, book?.id, available, state)
     }
 
+    // Supprime une copie par ID
     @Delete("{id}")
     public async deleteBookCopy(@Path() id: number): Promise<void> {
         return bookCopyService.deleteBookCopy(id)

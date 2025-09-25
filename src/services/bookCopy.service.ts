@@ -3,6 +3,7 @@ import {Book} from "../models/book.model";
 import {CustomError} from "../middlewares/errorHandler";
 
 export class BookCopyService {
+    // Récupère toutes les copies de livres
     public async getAllBookCopies(): Promise<BookCopy[]> {
         return BookCopy.findAll({
             include: [{
@@ -12,6 +13,7 @@ export class BookCopyService {
         })
     }
 
+    // Récupère une copie de livre par ID
     public async getBookCopyById(id: number): Promise<BookCopy | null> {
         return BookCopy.findByPk(id, {
             include: [{
@@ -21,6 +23,7 @@ export class BookCopyService {
         })
     }
 
+    // Crée une copie de livre
     public async createBookCopy(bookId: number, available: boolean, state: number): Promise<BookCopy> {
         const book = await Book.findByPk(bookId);
         if (book) {
@@ -36,10 +39,11 @@ export class BookCopyService {
         }
     }
 
+    // Met à jour une copie de livre par ID
     public async updateBookCopy(id: number, bookId?: number, available?: boolean, state?: number): Promise<BookCopy | null> {
         const bookCopy = await BookCopy.findByPk(id)
         if (bookCopy) {
-            if (bookId  !== undefined) {
+            if (bookId !== undefined) {
                 const book = await Book.findByPk(bookId)
                 if (book) bookCopy.bookId = bookId
                 else {
@@ -59,6 +63,7 @@ export class BookCopyService {
         }
     }
 
+    // Supprime une copie par ID
     public async deleteBookCopy(id: number): Promise<void> {
         const bookCopy = await BookCopy.findByPk(id);
         if (bookCopy) {

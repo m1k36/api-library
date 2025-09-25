@@ -2,7 +2,7 @@ import {Controller, Get, Post, Delete, Route, Path, Body, Tags, Patch} from "tso
 import {authorService} from "../services/author.service";
 import {AuthorDTO} from "../dto/author.dto";
 import {Author} from "../models/author.model";
-import { CustomError } from "../middlewares/errorHandler";
+import {CustomError} from "../middlewares/errorHandler";
 
 @Route("authors")
 @Tags("Authors")
@@ -26,6 +26,7 @@ export class AuthorController extends Controller {
         }
     }
 
+    // Récupère un auteur par ID avec ses livres
     @Get("{id}/books")
     public async getAuthorBooksById(@Path() id: number): Promise<AuthorDTO> {
         const authorBooks = await authorService.getAuthorBooksById(id)
@@ -47,12 +48,6 @@ export class AuthorController extends Controller {
         return authorService.createAuthor(firstName, lastName);
     }
 
-    // Supprime un auteur par ID
-    @Delete("{id}")
-    public async deleteAuthor(@Path() id: number): Promise<void> {
-        await authorService.deleteAuthor(id);
-    }
-
     // Met à jour un auteur par ID
     @Patch("{id}")
     public async updateAuthor(
@@ -61,5 +56,11 @@ export class AuthorController extends Controller {
     ): Promise<AuthorDTO | null> {
         const {firstName, lastName} = requestBody;
         return authorService.updateAuthor(id, firstName, lastName);
+    }
+
+    // Supprime un auteur par ID
+    @Delete("{id}")
+    public async deleteAuthor(@Path() id: number): Promise<void> {
+        await authorService.deleteAuthor(id);
     }
 }
