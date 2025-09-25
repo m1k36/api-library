@@ -6,6 +6,7 @@ export interface AuthorAttributes {
   id?: number;
   firstName: string;
   lastName: string;
+  books?: Book[];
 }
 
 export class Author extends Model<AuthorAttributes> implements AuthorAttributes {

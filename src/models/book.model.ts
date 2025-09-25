@@ -54,3 +54,4 @@ Book.init(
 );
 
 Book.belongsTo(Author, { foreignKey: "authorId", as: "author" });
+Author.hasMany(Book, { foreignKey: "id", as: "books"});

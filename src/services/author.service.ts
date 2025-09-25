@@ -13,6 +13,15 @@ export class AuthorService {
         return Author.findByPk(id);
     }
 
+    public async getAuthorBooksById(id: number): Promise<Author | null> {
+        return Author.findByPk(id, {
+            include: [{
+                model: Book,
+                as: "books"
+            }]
+        })
+    }
+
     // Crée un nouvel auteur
     public async createAuthor(
         firstName: string,

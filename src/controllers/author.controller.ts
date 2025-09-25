@@ -26,6 +26,18 @@ export class AuthorController extends Controller {
         }
     }
 
+    @Get("{id}/books")
+    public async getAuthorBooksById(@Path() id: number): Promise<AuthorDTO> {
+        const authorBooks = await authorService.getAuthorBooksById(id)
+        if (!authorBooks) {
+            let error: CustomError = new Error(`Author with id ${id} not found`);
+            error.status = 404;
+            throw error;
+        } else {
+            return authorBooks
+        }
+    }
+
     // Crée un nouvel auteur
     @Post("/")
     public async createAuthor(
