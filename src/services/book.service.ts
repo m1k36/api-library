@@ -65,8 +65,8 @@ export class BookService {
     public async deleteBook(id: number): Promise<void> {
         const book = await Book.findByPk(id)
         if (book) {
-            const bookCopy = await BookCopy.findOne({where: {bookId: id}})
-            if (bookCopy && bookCopy.available) {
+            const bookCopy = await BookCopy.findAll({where: {bookId: id}})
+            if (bookCopy && bookCopy.length > 0) {
                 let error: CustomError = new Error('Cannot delete book with available copies');
                 error.status = 400;
                 throw error;
