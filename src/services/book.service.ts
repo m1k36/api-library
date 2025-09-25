@@ -39,16 +39,26 @@ export class BookService {
 
     public async updateBook(id: number, title?: string, publishYear?: number, authorId?: number, isbn?: string): Promise<Book | null> {
         const book = await Book.findByPk(id)
-        const author = await Author.findByPk(authorId)
-        if (book && author) {
+        if (book) {
             if (title) book.title = title
             if (publishYear) book.publishYear = publishYear
-            if (authorId) book.authorId = authorId
+            if (authorId) {
+                const author = await Author.findByPk(authorId)
+                if (author) book.authorId = authorId
+                else {
+                    let error: CustomError = new Error(`Author with id ${authorId} not found`);
+                    error.status = 404;
+                    throw error;
+                }
+            }
             if (isbn) book.isbn = isbn
             await book.save()
             return book
+        } else {
+            let error: CustomError = new Error(`Book with id ${id} not found`);
+            error.status = 404;
+            throw error;
         }
-        return null
     }
 }
 
