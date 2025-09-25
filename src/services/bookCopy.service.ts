@@ -39,7 +39,7 @@ export class BookCopyService {
     public async updateBookCopy(id: number, bookId?: number, available?: boolean, state?: number): Promise<BookCopy | null> {
         const bookCopy = await BookCopy.findByPk(id)
         if (bookCopy) {
-            if (bookId) {
+            if (bookId  !== undefined) {
                 const book = await Book.findByPk(bookId)
                 if (book) bookCopy.bookId = bookId
                 else {
@@ -48,8 +48,8 @@ export class BookCopyService {
                     throw error;
                 }
             }
-            if (available) bookCopy.available = available
-            if (state) bookCopy.state = state
+            if (available !== undefined) bookCopy.available = available
+            if (state !== undefined) bookCopy.state = state
             await bookCopy.save()
             return bookCopy
         } else {

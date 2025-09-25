@@ -1,6 +1,7 @@
 import {Author} from "../models/author.model";
 import {Book} from "../models/book.model";
 import {CustomError} from "../middlewares/errorHandler";
+import {BookCopy} from "../models/bookCopy.model";
 
 export class BookService {
     public async getAllBooks(): Promise<Book[]> {
@@ -41,8 +42,8 @@ export class BookService {
         const book = await Book.findByPk(id)
         if (book) {
             if (title) book.title = title
-            if (publishYear) book.publishYear = publishYear
-            if (authorId) {
+            if (publishYear !== undefined) book.publishYear = publishYear
+            if (authorId !== undefined) {
                 const author = await Author.findByPk(authorId)
                 if (author) book.authorId = authorId
                 else {
