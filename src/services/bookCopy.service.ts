@@ -58,6 +58,17 @@ export class BookCopyService {
             throw error;
         }
     }
+
+    public async deleteBookCopy(id: number): Promise<void> {
+        const bookCopy = await BookCopy.findByPk(id);
+        if (bookCopy) {
+            await bookCopy.destroy()
+        } else {
+            let error: CustomError = new Error(`BookCopy with id ${id} not found`);
+            error.status = 404;
+            throw error;
+        }
+    }
 }
 
 export const bookCopyService = new BookCopyService();
