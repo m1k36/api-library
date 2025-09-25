@@ -22,6 +22,15 @@ export class BookService {
         })
     }
 
+    public async getBookkCopiesById(id: number): Promise<Book | null> {
+        return Book.findByPk(id, {
+            include: [{
+                model: BookCopy,
+                as: "copies"
+            }]
+        })
+    }
+
     public async createBook(title: string, publishYear: number, authorId: number, isbn: string): Promise<Book> {
         const author = await Author.findByPk(authorId)
         if (author) {

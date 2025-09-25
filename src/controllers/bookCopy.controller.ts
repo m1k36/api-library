@@ -3,8 +3,8 @@ import {BookCopyDTO} from "../dto/bookCopy.dto";
 import {bookCopyService} from "../services/bookCopy.service";
 import {CustomError} from "../middlewares/errorHandler";
 
-@Route("bookCopies")
-@Tags("BookCopies")
+@Route("book-copies")
+@Tags("Book-copies")
 export class BookCopyController extends Controller {
     @Get("/")
     public async getBookCopies(): Promise<BookCopyDTO[]> {

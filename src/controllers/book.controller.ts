@@ -2,6 +2,7 @@ import {Body, Controller, Delete, Get, Patch, Path, Post, Route, Tags} from "tso
 import {BookDTO} from "../dto/book.dto";
 import {bookService} from "../services/book.service";
 import {CustomError} from "../middlewares/errorHandler";
+import {BookCopyDTO} from "../dto/bookCopy.dto";
 
 @Route("books")
 @Tags("Books")
@@ -20,6 +21,18 @@ export class BookController extends Controller {
             throw error;
         } else {
             return book;
+        }
+    }
+
+    @Get("{id}/book-copies")
+    public async getBookCopiesById(@Path() id: number): Promise<BookDTO> {
+        const bookAndCopies = await bookService.getBookkCopiesById(id)
+        if (!bookAndCopies) {
+            let error: CustomError = new Error(`Book with id ${id} not found`);
+            error.status = 404;
+            throw error;
+        } else {
+            return bookAndCopies
         }
     }
 
