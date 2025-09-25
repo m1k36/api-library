@@ -61,6 +61,24 @@ export class BookService {
             throw error;
         }
     }
+
+    public async deleteBook(id: number): Promise<void> {
+        const book = await Book.findByPk(id)
+        if (book) {
+            const bookCopy = await BookCopy.findOne({where: {bookId: id}})
+            if (bookCopy && bookCopy.available) {
+                let error: CustomError = new Error('Cannot delete book with available copies');
+                error.status = 400;
+                throw error;
+            } else {
+                await book.destroy()
+            }
+        } else {
+            let error: CustomError = new Error(`Book with id ${id} not found`);
+            error.status = 404;
+            throw error;
+        }
+    }
 }
 
 export const bookService = new BookService();
