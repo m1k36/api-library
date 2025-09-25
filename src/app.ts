@@ -5,6 +5,9 @@ import swaggerUi from "swagger-ui-express";
 import { RegisterRoutes } from "./routes/index"; // tsoa va générer ce fichier
 import errorHandler from "./middlewares/errorHandler";
 
+import dotenv from "dotenv"
+dotenv.config({ path: '.env' })
+
 const PORT = process.env.PORT || 8000;
 
 const app: Application = express();
