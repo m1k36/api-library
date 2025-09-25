@@ -6,16 +6,17 @@ import {CustomError} from "../middlewares/errorHandler";
 
 @Route("authors")
 @Tags("Authors")
-@Security("jwt")
 export class AuthorController extends Controller {
     // Récupère tous les auteurs
     @Get("/")
+    @Security("jwt", ["admin", "user", "manager"])
     public async getAllAuthors(): Promise<AuthorDTO[]> {
         return authorService.getAllAuthors();
     }
 
     // Récupère un auteur par ID
     @Get("{id}")
+    @Security("jwt", ["admin", "user", "manager"])
     public async getAuthorById(@Path() id: number): Promise<AuthorDTO | null> {
         const author: Author | null = await authorService.getAuthorById(id);
         if (!author) {
@@ -29,6 +30,7 @@ export class AuthorController extends Controller {
 
     // Récupère un auteur par ID avec ses livres
     @Get("{id}/books")
+    @Security("jwt", ["admin", "user", "manager"])
     public async getAuthorBooksById(@Path() id: number): Promise<AuthorDTO> {
         const authorBooks = await authorService.getAuthorBooksById(id)
         if (!authorBooks) {
@@ -42,6 +44,7 @@ export class AuthorController extends Controller {
 
     // Crée un nouvel auteur
     @Post("/")
+    @Security("jwt", ["admin", "manager"])
     public async createAuthor(
         @Body() requestBody: AuthorDTO
     ): Promise<AuthorDTO> {
@@ -51,6 +54,7 @@ export class AuthorController extends Controller {
 
     // Met à jour un auteur par ID
     @Patch("{id}")
+    @Security("jwt", ["admin", "manager"])
     public async updateAuthor(
         @Path() id: number,
         @Body() requestBody: AuthorDTO
@@ -61,6 +65,7 @@ export class AuthorController extends Controller {
 
     // Supprime un auteur par ID
     @Delete("{id}")
+    @Security("jwt", ["admin"])
     public async deleteAuthor(@Path() id: number): Promise<void> {
         await authorService.deleteAuthor(id);
     }

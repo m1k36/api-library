@@ -5,12 +5,14 @@ export interface UserAttributes {
     id?: number;
     username: string;
     password: string;
+    roles: string;
 }
 
 export class User extends Model<UserAttributes> implements UserAttributes {
     public id!: number;
     public username!: string;
     public password!: string;
+    public roles!: string;
 }
 
 User.init(
@@ -26,6 +28,10 @@ User.init(
             unique: true,
         },
         password: {
+            type: DataTypes.TEXT,
+            allowNull: false,
+        },
+        roles: {
             type: DataTypes.TEXT,
             allowNull: false,
         }

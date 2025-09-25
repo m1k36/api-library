@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 
 export class AuthenticationService {
     public async authenticate(username: string, password: string): Promise<string> {
-        const user = await User.findOne({where: {username: username, password: password}})
+        const user = await User.findOne({where: {username: username, password: password}, raw: true});
 
         if (!user) {
             let error: CustomError = new Error("Username or password is invalid");
@@ -13,7 +13,7 @@ export class AuthenticationService {
         }
 
         const token = jwt.sign(
-            {username: user.username},
+            {roles: user.roles},
             process.env.JWT_SECRET as string,
             {expiresIn: "1h"}
         )

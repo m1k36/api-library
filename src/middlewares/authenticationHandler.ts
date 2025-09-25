@@ -1,5 +1,5 @@
 import express from "express";
-import jwt from "jsonwebtoken";
+import jwt, {decode} from "jsonwebtoken";
 
 export function expressAuthentication(
     request: express.Request,
@@ -14,11 +14,29 @@ export function expressAuthentication(
                 reject(new Error("No token provided"));
             } else {
                 jwt.verify(token, process.env.JWT_SECRET as string,
-                    function(erreur, decoded) {
+                    function (error, decoded) {
                         if (scopes !== undefined) {
-                            // TODO: Gestion des droits
+                            if (decoded) {
+                                const parsed_decoded = decoded as any as {roles: string};
+                                const roles: string[] = JSON.parse(parsed_decoded.roles)
+
+                                if (!roles) {
+                                    reject(new Error("Unauthorized"));
+                                }
+
+                                let isInScopes = false;
+                                for(const scope of scopes) {
+                                    if (roles.includes(scope)){
+                                        isInScopes = true;
+                                        break;
+                                    }
+                                }
+
+                                if (isInScopes) resolve(decoded)
+                                else reject(new Error("Unauthorized"));
+                            }
                         }
-                        resolve(decoded);
+                        reject(new Error("An internal error occurred"))
                     }
                 )
             }
