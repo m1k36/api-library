@@ -17,23 +17,35 @@ export function expressAuthentication(
                     function (error, decoded) {
                         if (scopes !== undefined) {
                             if (decoded) {
-                                const parsed_decoded = decoded as {roles: string};
+                                const parsed_decoded = decoded as { roles: string };
                                 const roles: string[] = JSON.parse(parsed_decoded.roles);
 
                                 if (!roles) {
                                     reject(new Error("Unauthorized"));
                                 }
 
-                                let isInScopes = false;
-                                for(const scope of scopes) {
-                                    if (roles.includes(scope)){
-                                        isInScopes = true;
-                                        break;
+                                for (const role of roles) {
+                                    for (const scope of scopes) {
+                                        const roleSplit: string[] = role.split("/");
+                                        const scopeSplit: string[] = scope.split("/");
+
+                                        console.log(roleSplit);
+                                        console.log(scopeSplit);
+                                        // I'm assuming that roleSplit and scopeSplit are array of size 2
+                                        try {
+                                            if (
+                                                roleSplit[0] === scopeSplit[0] &&
+                                                (
+                                                    roleSplit[1] === scopeSplit[1] ||
+                                                    roleSplit[1] === "all"
+                                                )
+                                            ) {
+                                                resolve(decoded);
+                                            }
+                                        } catch {}
                                     }
                                 }
-
-                                if (isInScopes) resolve(decoded);
-                                else reject(new Error("Unauthorized"));
+                                reject(new Error("An internal error occurred"));
                             }
                         }
                         reject(new Error("An internal error occurred"));

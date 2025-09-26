@@ -145,9 +145,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/bookCopy"
 						]
 					}
 				],
@@ -173,8 +171,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"manager"
+							"create/bookCopy"
 						]
 					}
 				],
@@ -217,9 +214,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/bookCopy"
 						]
 					}
 				],
@@ -260,8 +255,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"manager"
+							"update/bookCopy"
 						]
 					}
 				],
@@ -300,8 +294,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"manager"
+							"delete/bookCopy"
 						]
 					}
 				],
@@ -342,9 +335,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/book"
 						]
 					}
 				],
@@ -370,9 +361,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"create/book"
 						]
 					}
 				],
@@ -415,9 +404,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/book"
 						]
 					}
 				],
@@ -458,8 +445,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"manager"
+							"update/book"
 						]
 					}
 				],
@@ -498,7 +484,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin"
+							"delete/book"
 						]
 					}
 				],
@@ -536,9 +522,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/book"
 						]
 					}
 				],
@@ -579,9 +563,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/author"
 						]
 					}
 				],
@@ -607,8 +589,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"manager"
+							"create/author"
 						]
 					}
 				],
@@ -651,9 +632,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/author"
 						]
 					}
 				],
@@ -694,8 +673,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"manager"
+							"update/author"
 						]
 					}
 				],
@@ -734,7 +712,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin"
+							"delete/author"
 						]
 					}
 				],
@@ -772,9 +750,7 @@
 				"security": [
 					{
 						"jwt": [
-							"admin",
-							"user",
-							"manager"
+							"read/author"
 						]
 					}
 				],

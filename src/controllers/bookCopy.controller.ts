@@ -8,14 +8,14 @@ import {CustomError} from "../middlewares/errorHandler";
 export class BookCopyController extends Controller {
     // Récupère toutes les copies de livres
     @Get("/")
-    @Security("jwt", ["admin", "user", "manager"])
+    @Security("jwt", ["read/bookCopy"])
     public async getBookCopies(): Promise<BookCopyDTO[]> {
         return bookCopyService.getAllBookCopies();
     }
 
     // Récupère une copie de livre par ID
     @Get("{id}")
-    @Security("jwt", ["admin", "user", "manager"])
+    @Security("jwt", ["read/bookCopy"])
     public async getBookCopy(@Path() id: number): Promise<BookCopyDTO | null> {
         const bookCopy = await bookCopyService.getBookCopyById(id);
         if (!bookCopy) {
@@ -29,7 +29,7 @@ export class BookCopyController extends Controller {
 
     // Crée une copie de livre
     @Post("/")
-    @Security("jwt", ["admin", "manager"])
+    @Security("jwt", ["create/bookCopy"])
     public async createBookCopy(@Body() requestBody: BookCopyDTO): Promise<BookCopyDTO> {
         const {book, available, state} = requestBody;
         if (!book || book.id == undefined) {
@@ -43,7 +43,7 @@ export class BookCopyController extends Controller {
 
     // Met à jour une copie de livre par ID
     @Patch("{id}")
-    @Security("jwt", ["admin", "manager"])
+    @Security("jwt", ["update/bookCopy"])
     public async updateBookCopy(
         @Path() id: number,
         @Body() requestBody: BookCopyDTO
@@ -54,7 +54,7 @@ export class BookCopyController extends Controller {
 
     // Supprime une copie par ID
     @Delete("{id}")
-    @Security("jwt", ["admin", "manager"])
+    @Security("jwt", ["delete/bookCopy"])
     public async deleteBookCopy(@Path() id: number): Promise<void> {
         return bookCopyService.deleteBookCopy(id);
     }
