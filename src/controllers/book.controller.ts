@@ -2,7 +2,6 @@ import {Body, Controller, Delete, Get, Patch, Path, Post, Route, Security, Tags}
 import {BookDTO} from "../dto/book.dto";
 import {bookService} from "../services/book.service";
 import {CustomError} from "../middlewares/errorHandler";
-import {BookCopyDTO} from "../dto/bookCopy.dto";
 
 @Route("books")
 @Tags("Books")
@@ -20,7 +19,7 @@ export class BookController extends Controller {
     public async getBookById(@Path() id: number): Promise<BookDTO | null> {
         const book = await bookService.getBookById(id);
         if (!book) {
-            let error: CustomError = new Error(`Book with id ${id} not found`);
+            const error: CustomError = new Error(`Book with id ${id} not found`);
             error.status = 404;
             throw error;
         } else {
@@ -32,13 +31,13 @@ export class BookController extends Controller {
     @Get("{id}/book-copies")
     @Security("jwt", ["admin", "user", "manager"])
     public async getBookCopiesById(@Path() id: number): Promise<BookDTO> {
-        const bookAndCopies = await bookService.getBookkCopiesById(id)
+        const bookAndCopies = await bookService.getBookkCopiesById(id);
         if (!bookAndCopies) {
-            let error: CustomError = new Error(`Book with id ${id} not found`);
+            const error: CustomError = new Error(`Book with id ${id} not found`);
             error.status = 404;
             throw error;
         } else {
-            return bookAndCopies
+            return bookAndCopies;
         }
     }
 
@@ -46,13 +45,13 @@ export class BookController extends Controller {
     @Post("/")
     @Security("jwt", ["admin", "user", "manager"])
     public async createBook(@Body() requestBody: BookDTO): Promise<BookDTO> {
-        const {title, publishYear, author, isbn} = requestBody
+        const {title, publishYear, author, isbn} = requestBody;
         if (!author || author.id === undefined) {
-            let error: CustomError = new Error(`Author id is required to create a book`);
+            const error: CustomError = new Error(`Author id is required to create a book`);
             error.status = 400;
             throw error;
         } else {
-            return bookService.createBook(title, publishYear, author.id, isbn)
+            return bookService.createBook(title, publishYear, author.id, isbn);
         }
     }
 
@@ -63,14 +62,14 @@ export class BookController extends Controller {
         @Path() id: number,
         @Body() requestBody: BookDTO
     ): Promise<BookDTO | null> {
-        const {title, publishYear, author, isbn} = requestBody
-        return bookService.updateBook(id, title, publishYear, author?.id, isbn)
+        const {title, publishYear, author, isbn} = requestBody;
+        return bookService.updateBook(id, title, publishYear, author?.id, isbn);
     }
 
     // Supprime un livre par ID
     @Delete("{id}")
     @Security("jwt", ["admin"])
     public async deleteBook(@Path() id: number): Promise<void> {
-        return bookService.deleteBook(id)
+        return bookService.deleteBook(id);
     }
 }

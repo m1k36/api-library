@@ -10,7 +10,7 @@ export class BookCopyService {
                 model: Book,
                 as: 'book'
             }]
-        })
+        });
     }
 
     // Récupère une copie de livre par ID
@@ -20,7 +20,7 @@ export class BookCopyService {
                 model: Book,
                 as: 'book'
             }]
-        })
+        });
     }
 
     // Crée une copie de livre
@@ -31,9 +31,9 @@ export class BookCopyService {
                 bookId: bookId,
                 available: available,
                 state: state
-            })
+            });
         } else {
-            let error: CustomError = new Error(`Book with id ${bookId} not found`);
+            const error: CustomError = new Error(`Book with id ${bookId} not found`);
             error.status = 404;
             throw error;
         }
@@ -41,23 +41,23 @@ export class BookCopyService {
 
     // Met à jour une copie de livre par ID
     public async updateBookCopy(id: number, bookId?: number, available?: boolean, state?: number): Promise<BookCopy | null> {
-        const bookCopy = await BookCopy.findByPk(id)
+        const bookCopy = await BookCopy.findByPk(id);
         if (bookCopy) {
             if (bookId !== undefined) {
-                const book = await Book.findByPk(bookId)
-                if (book) bookCopy.bookId = bookId
+                const book = await Book.findByPk(bookId);
+                if (book) bookCopy.bookId = bookId;
                 else {
-                    let error: CustomError = new Error(`Book with id ${bookId} not found`);
+                    const error: CustomError = new Error(`Book with id ${bookId} not found`);
                     error.status = 404;
                     throw error;
                 }
             }
-            if (available !== undefined) bookCopy.available = available
-            if (state !== undefined) bookCopy.state = state
-            await bookCopy.save()
-            return bookCopy
+            if (available !== undefined) bookCopy.available = available;
+            if (state !== undefined) bookCopy.state = state;
+            await bookCopy.save();
+            return bookCopy;
         } else {
-            let error: CustomError = new Error(`BookCopy with id ${id} not found`);
+            const error: CustomError = new Error(`BookCopy with id ${id} not found`);
             error.status = 404;
             throw error;
         }
@@ -67,9 +67,9 @@ export class BookCopyService {
     public async deleteBookCopy(id: number): Promise<void> {
         const bookCopy = await BookCopy.findByPk(id);
         if (bookCopy) {
-            await bookCopy.destroy()
+            await bookCopy.destroy();
         } else {
-            let error: CustomError = new Error(`BookCopy with id ${id} not found`);
+            const error: CustomError = new Error(`BookCopy with id ${id} not found`);
             error.status = 404;
             throw error;
         }

@@ -19,7 +19,7 @@ export class BookCopyController extends Controller {
     public async getBookCopy(@Path() id: number): Promise<BookCopyDTO | null> {
         const bookCopy = await bookCopyService.getBookCopyById(id);
         if (!bookCopy) {
-            let error: CustomError = new Error(`BookCopy with id ${id} not found`);
+            const error: CustomError = new Error(`BookCopy with id ${id} not found`);
             error.status = 404;
             throw error;
         } else {
@@ -31,9 +31,9 @@ export class BookCopyController extends Controller {
     @Post("/")
     @Security("jwt", ["admin", "manager"])
     public async createBookCopy(@Body() requestBody: BookCopyDTO): Promise<BookCopyDTO> {
-        const {book, available, state} = requestBody
+        const {book, available, state} = requestBody;
         if (!book || book.id == undefined) {
-            let error: CustomError = new Error(`Book id is required to create a book copy`);
+            const error: CustomError = new Error(`Book id is required to create a book copy`);
             error.status = 404;
             throw error;
         } else {
@@ -48,14 +48,14 @@ export class BookCopyController extends Controller {
         @Path() id: number,
         @Body() requestBody: BookCopyDTO
     ): Promise<BookCopyDTO | null> {
-        const {book, available, state} = requestBody
-        return bookCopyService.updateBookCopy(id, book?.id, available, state)
+        const {book, available, state} = requestBody;
+        return bookCopyService.updateBookCopy(id, book?.id, available, state);
     }
 
     // Supprime une copie par ID
     @Delete("{id}")
     @Security("jwt", ["admin", "manager"])
     public async deleteBookCopy(@Path() id: number): Promise<void> {
-        return bookCopyService.deleteBookCopy(id)
+        return bookCopyService.deleteBookCopy(id);
     }
 }

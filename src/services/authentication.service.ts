@@ -7,7 +7,7 @@ export class AuthenticationService {
         const user = await User.findOne({where: {username: username, password: password}, raw: true});
 
         if (!user) {
-            let error: CustomError = new Error("Username or password is invalid");
+            const error: CustomError = new Error("Username or password is invalid");
             error.status = 401;
             throw error;
         }
@@ -16,7 +16,7 @@ export class AuthenticationService {
             {roles: user.roles},
             process.env.JWT_SECRET as string,
             {expiresIn: "1h"}
-        )
+        );
         return token;
     }
 }

@@ -1,4 +1,4 @@
-import {Request, Response, NextFunction} from "express";
+import {Request, Response} from "express";
 
 // Interface pour les erreurs
 export type CustomError = Error & {
@@ -10,7 +10,7 @@ const errorHandler = (
     err: CustomError,
     req: Request,
     res: Response,
-    next: NextFunction
+    // next: NextFunction
 ): void => {
     console.error("An error occurred:", err);
 

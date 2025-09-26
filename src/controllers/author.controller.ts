@@ -20,7 +20,7 @@ export class AuthorController extends Controller {
     public async getAuthorById(@Path() id: number): Promise<AuthorDTO | null> {
         const author: Author | null = await authorService.getAuthorById(id);
         if (!author) {
-            let error: CustomError = new Error(`Author with id ${id} not found`);
+            const error: CustomError = new Error(`Author with id ${id} not found`);
             error.status = 404;
             throw error;
         } else {
@@ -32,13 +32,13 @@ export class AuthorController extends Controller {
     @Get("{id}/books")
     @Security("jwt", ["admin", "user", "manager"])
     public async getAuthorBooksById(@Path() id: number): Promise<AuthorDTO> {
-        const authorBooks = await authorService.getAuthorBooksById(id)
+        const authorBooks = await authorService.getAuthorBooksById(id);
         if (!authorBooks) {
-            let error: CustomError = new Error(`Author with id ${id} not found`);
+            const error: CustomError = new Error(`Author with id ${id} not found`);
             error.status = 404;
             throw error;
         } else {
-            return authorBooks
+            return authorBooks;
         }
     }
 

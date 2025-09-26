@@ -1,12 +1,12 @@
-import express, { Application, Request, Response } from "express";
+import express, { Application } from "express";
 import morgan from "morgan";
 import swaggerUi from "swagger-ui-express";
 
 import { RegisterRoutes } from "./routes/index"; // tsoa va générer ce fichier
 import errorHandler from "./middlewares/errorHandler";
 
-import dotenv from "dotenv"
-dotenv.config({ path: '.env' })
+import dotenv from "dotenv";
+dotenv.config({ path: '.env' });
 
 const PORT = process.env.PORT || 8000;
 

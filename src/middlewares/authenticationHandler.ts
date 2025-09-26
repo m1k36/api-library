@@ -1,11 +1,11 @@
 import express from "express";
-import jwt, {decode} from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 export function expressAuthentication(
     request: express.Request,
     securityName: string,
     scopes?: string[],
-): Promise<any> {
+): Promise<unknown> {
     if (securityName === "jwt") {
         const token = request.headers["authorization"];
 
@@ -17,8 +17,8 @@ export function expressAuthentication(
                     function (error, decoded) {
                         if (scopes !== undefined) {
                             if (decoded) {
-                                const parsed_decoded = decoded as any as {roles: string};
-                                const roles: string[] = JSON.parse(parsed_decoded.roles)
+                                const parsed_decoded = decoded as {roles: string};
+                                const roles: string[] = JSON.parse(parsed_decoded.roles);
 
                                 if (!roles) {
                                     reject(new Error("Unauthorized"));
@@ -32,15 +32,15 @@ export function expressAuthentication(
                                     }
                                 }
 
-                                if (isInScopes) resolve(decoded)
+                                if (isInScopes) resolve(decoded);
                                 else reject(new Error("Unauthorized"));
                             }
                         }
-                        reject(new Error("An internal error occurred"))
+                        reject(new Error("An internal error occurred"));
                     }
-                )
+                );
             }
-        })
+        });
     } else {
         throw new Error("Only support JWT authentification");
     }

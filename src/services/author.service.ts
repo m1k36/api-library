@@ -20,7 +20,7 @@ export class AuthorService {
                 model: Book,
                 as: "books"
             }]
-        })
+        });
     }
 
     // Crée un nouvel auteur
@@ -54,12 +54,12 @@ export class AuthorService {
         if (author) {
             if (books.length === 0) await author.destroy();
             else {
-                let error: CustomError = new Error('Cannot delete author with existing books');
+                const error: CustomError = new Error('Cannot delete author with existing books');
                 error.status = 400;
                 throw error;
             }
         } else {
-            let error: CustomError = new Error(`Author with id ${id} not found`);
+            const error: CustomError = new Error(`Author with id ${id} not found`);
             error.status = 404;
             throw error;
         }

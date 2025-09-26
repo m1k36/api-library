@@ -1,4 +1,4 @@
-import {Controller, Get, Post, Delete, Route, Path, Body, Tags, Patch} from "tsoa";
+import {Controller, Post, Route, Body, Tags} from "tsoa";
 import {AuthenticationDto} from "../dto/authentication.dto";
 import {CustomError} from "../middlewares/errorHandler";
 import {authenticationService} from "../services/authentication.service";
@@ -14,7 +14,7 @@ export class AuthenticationController extends Controller {
         const {grant_type, username, password} = requestBody;
 
         if (grant_type !== "password") {
-            let error: CustomError = new Error('Unsupported grant type');
+            const error: CustomError = new Error('Unsupported grant type');
             error.status = 329;
             throw error;
         }
