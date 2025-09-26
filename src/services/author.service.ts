@@ -54,7 +54,7 @@ export class AuthorService {
         if (author) {
             if (books.length === 0) await author.destroy();
             else {
-                const error: CustomError = new Error('Cannot delete author with existing books');
+                const error: CustomError = new Error("Cannot delete author with existing books");
                 error.status = 400;
                 throw error;
             }

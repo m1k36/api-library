@@ -14,7 +14,7 @@ export class AuthenticationController extends Controller {
         const {grant_type, username, password} = requestBody;
 
         if (grant_type !== "password") {
-            const error: CustomError = new Error('Unsupported grant type');
+            const error: CustomError = new Error("Unsupported grant type");
             error.status = 329;
             throw error;
         }

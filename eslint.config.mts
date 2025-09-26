@@ -9,8 +9,11 @@ export default defineConfig([
             globals: globals.browser,
         },
         rules: {
-            // Ajout de la règle pour les points-virgules
-            semi: ["error", "always"],  // Impose l'utilisation des points-virgules
+            "semi": ["error", "always"],
+            "quotes": ["error", "double"],
+            "no-unused-vars": ["warn", { "args": "none" }],
+            "no-console": ["warn"],
+            "no-eval": "error",
         },
     },
     tseslint.configs.recommended,

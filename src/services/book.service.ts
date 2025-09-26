@@ -9,7 +9,7 @@ export class BookService {
         return Book.findAll({
             include: [{
                 model: Author,
-                as: 'author'
+                as: "author"
             }]
         });
     }
@@ -19,7 +19,7 @@ export class BookService {
         return Book.findByPk(id, {
             include: [{
                 model: Author,
-                as: 'author'
+                as: "author"
             }]
         });
     }
@@ -82,7 +82,7 @@ export class BookService {
         if (book) {
             const bookCopy = await BookCopy.findAll({where: {bookId: id}});
             if (bookCopy && bookCopy.length > 0) {
-                const error: CustomError = new Error('Cannot delete book with available copies');
+                const error: CustomError = new Error("Cannot delete book with available copies");
                 error.status = 400;
                 throw error;
             } else {

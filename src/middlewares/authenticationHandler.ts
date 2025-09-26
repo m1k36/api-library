@@ -29,8 +29,6 @@ export function expressAuthentication(
                                         const roleSplit: string[] = role.split("/");
                                         const scopeSplit: string[] = scope.split("/");
 
-                                        console.log(roleSplit);
-                                        console.log(scopeSplit);
                                         // I'm assuming that roleSplit and scopeSplit are array of size 2
                                         try {
                                             if (

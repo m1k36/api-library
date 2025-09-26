@@ -8,7 +8,7 @@ export class BookCopyService {
         return BookCopy.findAll({
             include: [{
                 model: Book,
-                as: 'book'
+                as: "book"
             }]
         });
     }
@@ -18,7 +18,7 @@ export class BookCopyService {
         return BookCopy.findByPk(id, {
             include: [{
                 model: Book,
-                as: 'book'
+                as: "book"
             }]
         });
     }

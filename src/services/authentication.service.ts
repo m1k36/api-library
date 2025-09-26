@@ -1,6 +1,6 @@
 import {User} from "../models/user.model";
 import {CustomError} from "../middlewares/errorHandler";
-import jwt from 'jsonwebtoken';
+import jwt from "jsonwebtoken";
 
 export class AuthenticationService {
     public async authenticate(username: string, password: string): Promise<string> {

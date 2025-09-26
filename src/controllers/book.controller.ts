@@ -47,7 +47,7 @@ export class BookController extends Controller {
     public async createBook(@Body() requestBody: BookDTO): Promise<BookDTO> {
         const {title, publishYear, author, isbn} = requestBody;
         if (!author || author.id === undefined) {
-            const error: CustomError = new Error(`Author id is required to create a book`);
+            const error: CustomError = new Error("Author id is required to create a book");
             error.status = 400;
             throw error;
         } else {

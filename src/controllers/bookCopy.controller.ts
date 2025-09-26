@@ -33,7 +33,7 @@ export class BookCopyController extends Controller {
     public async createBookCopy(@Body() requestBody: BookCopyDTO): Promise<BookCopyDTO> {
         const {book, available, state} = requestBody;
         if (!book || book.id == undefined) {
-            const error: CustomError = new Error(`Book id is required to create a book copy`);
+            const error: CustomError = new Error("Book id is required to create a book copy");
             error.status = 404;
             throw error;
         } else {
