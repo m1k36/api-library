@@ -8,7 +8,7 @@
     "tsoa:routes": "tsoa routes",
     "tsoa:spec": "tsoa spec",
     "generate": "npm run tsoa:routes && npm run tsoa:spec",
-    "start": "node build/app.js",
+    "start": "node build/src/app.js",
     "predev": "npm run swagger",
     "prebuild": "npm run swagger",
     "build": "tsc",
