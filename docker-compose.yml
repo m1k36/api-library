@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    container_name: api_library
+    ports:
+      - "80:8000"
+    depends_on:
+      - mariadb
+    networks:
+      - APINetwork
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: library
+      MARIADB_USER: API
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    ports:
+      - "3307:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - APINetwork
+
+volumes:
+  mariadb_data:
+
+networks:
+  APINetwork:
+    driver: bridge
